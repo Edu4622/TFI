@@ -28,13 +28,14 @@ FIRMA = "by egf c205"
 def encabezado(ancho=100,alto=5,titulo=""):
     
     """
-    Esta funcion dibuja un recuadro con un titulo en el medio
-    Parametros: 
-        ancho: el ancho del rectangulo
-        alto: la cantidad de lineas del rectangulo
-        titulo: el titulo que se muestra en el medio del rectangulo
-
-    Devuelve: None
+    Dibuja un recuadro con un titulo en el medio.
+    
+        Parametros: 
+            ancho (int): el ancho del rectangulo.
+            alto (int): la cantidad de lineas del rectangulo
+            titulo (str): el titulo que se muestra en el medio del rectangulo
+        
+        Retorna: None
     """
 
     
@@ -65,6 +66,17 @@ def encabezado(ancho=100,alto=5,titulo=""):
 #  Fin de funcion encabezado.
 # ---------------------------------------------------------------------------------------
 def genera_menu(opciones, titulo = "", ancho=100):
+    """
+    Dibuja un recuadro dentro del cual se muestra el menú con las opciones que pasan como parámetro.
+    
+        Parámetros:
+            opciones (list): son las opciones del menú.
+            titulo (str): Titulo del menú.
+            ancho (int): ancho del recuadro que contiene al menú.
+        
+        Retorna: None
+
+    """
 
     FILASUP = SUPIZQ + HORIZ * (ancho-2) + SUPDER
     FILAINF = INFIZQ + HORIZ *(ancho-2) + INFDER
@@ -86,6 +98,14 @@ def genera_menu(opciones, titulo = "", ancho=100):
 
 # def listados(ancho=100, lista=[]):
 def listados(lista=[]):
+    """
+    Dibuja un recuadro con los valores que recibe en el parámetro lista
+    
+    Parámetro:
+        lista (list): es una lista con los valores de los campos a mostrar en el listado.
+    
+    Retorna: None
+    """
 
     FILASUP = SUPIZQ + HORIZ * 6 + JUNTA_SUP + HORIZ * 22 + JUNTA_SUP + HORIZ * 28 + JUNTA_SUP + HORIZ * 12 + JUNTA_SUP + HORIZ * 12 + JUNTA_SUP + HORIZ * 13 + SUPDER
     FILAINF = INFIZQ + HORIZ * 6 + JUNTA_INF + HORIZ * 22 + JUNTA_INF + HORIZ * 28 + JUNTA_INF + HORIZ * 12 + JUNTA_INF + HORIZ * 12 + JUNTA_INF + HORIZ * 13 + INFDER
@@ -110,6 +130,15 @@ def listados(lista=[]):
     print(FILAINF)
 
 def recuadro_txt(ancho=100, lista_txt=[]):
+    """
+    Dibuja un recuadro con ancho = 100 y largo dependiendo del texto pasado en lista.
+
+    Parámetros:
+        ancho (int): es el ancho del recuadro.
+        lista (int): lista con una o mas líneas de texto como elementos.
+    
+    Retorna: None
+    """
 
     FILASUP = SUPIZQ + HORIZ * (ancho-2) + SUPDER
     FILAINF = INFIZQ + HORIZ *(ancho-4) + CURSIVA + CERRAR_CURSIVA + HORIZ*2 + INFDER
@@ -125,16 +154,41 @@ def recuadro_txt(ancho=100, lista_txt=[]):
     print(FILAINF)    
 
 def aviso(txt=[]):
+    """
+    Dibuja un recuadro de color LIGHTGREEN_EX con el texto pasado como argumento. Usa la función recuadro_txt para dibujar el recuadro.
+
+        Parámetros:
+            txt (str): lista con el texto a mostrar
+        
+        Retorna: None
+    """
     print(Fore.LIGHTGREEN_EX)
     recuadro_txt(100,txt)
     print(Fore.LIGHTBLUE_EX)
     
 def precaucion(txt=[]):
+    """
+    Dibuja un recuadro de color LIGHTYELLOW_EX con el texto pasado como argumento. Usa la función recuadro_txt para dibujar el recuadro.
+    
+    Parámetros:
+        txt (str): lista con el texto a mostrar
+    
+    Retorna: None
+    """
+
     print(Fore.LIGHTYELLOW_EX) 
     recuadro_txt(100,txt)
     print(Fore.LIGHTBLUE_EX)
 
 def alerta(txt=[]):
+    """
+    Dibuja un recuadro de color LIGHTRED_EX con el texto pasado como argumento. Usa la función recuadro_txt para dibujar el recuadro.
+    
+    Parámetros:
+        txt (str): lista con el texto a mostrar
+    
+    Retorna: None
+    """
     print(Fore.LIGHTRED_EX)
     recuadro_txt(100,txt)
     print(Fore.LIGHTBLUE_EX)
@@ -149,12 +203,4 @@ if __name__ == "__main__":
 
 
     
-    
-    # encabezado(titulo = "ProManSys")
-    # # opciones = ["Almacen","Carniceria", "Verduleria"]
-    # # opcion = genera_menu(opciones, "Menu")
-    # # genera_menu(opciones, "Categorias")
-    # # print(opcion)
-    # #    opcion = input(f"\n{SANGRIA}{INGR_OPC}")
-    #  #   return opcion
-    # listados()
+
